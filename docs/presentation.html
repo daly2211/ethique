@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Présentation : Plagiarism Checker</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    :root {
+      --paper: #f8f5f1;
+      --surface: #fefdfb;
+      --ink: #211c17;
+      --ink-soft: #413c36;
+      --muted: #59544e;
+      --line: #dcd9d3;
+      --line-strong: #bfbab2;
+      --track: #e8e6e2;
+      --highlight: #fee68a;
+      --accent: #754700;
+      --low: #126630;
+      --low-wash: #e0f7e4;
+      --medium: #814900;
+      --medium-wash: #feefcf;
+      --high: #b71a18;
+      --high-wash: #ffe9e4;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--paper);
+      padding: 52px 72px 70px;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .slide-title {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .slide-lead {
+      margin: 0 0 26px;
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 860px;
+    }
+
+    .slide-foot {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hl {
+      background: var(--highlight);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    em {
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    /* Slide 1: title */
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cover-top .brand {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .cover-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 40px;
+    }
+
+    .cover-title {
+      margin: 0 0 22px;
+      font-family: var(--serif);
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      max-width: 1020px;
+    }
+
+    .cover-sub {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      max-width: 780px;
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 40px;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cover-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Slide 2: problem */
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      margin-top: 8px;
+    }
+
+    .big-statement {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    .problem-grid p.side {
+      margin: 0;
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 520px;
+    }
+
+    .num-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .num-list li {
+      border-top: 1px solid var(--line);
+      padding: 16px 0 18px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+    }
+
+    .num-list li:first-child {
+      border-top: 2px solid var(--ink);
+    }
+
+    .num-list .n {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .num-list strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .num-list span.d {
+      display: block;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* Slide 3: solution */
+
+    .solution-lead {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .solution-sub {
+      margin: 0 0 34px;
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 820px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .step {
+      border-top: 2px solid var(--ink);
+      padding-top: 14px;
+    }
+
+    .step .s-num {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .step h3 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .bottom-line {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Slide 4: scoring */
+
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 24px 26px;
+    }
+
+    .panel .p-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .panel .formula {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .panel .formula sub {
+      font-size: 0.62em;
+    }
+
+    .panel p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .scale {
+      display: flex;
+      height: 54px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 30px;
+      border: 1px solid var(--line);
+    }
+
+    .scale div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .scale .s-low {
+      width: 20%;
+      background: var(--low-wash);
+      color: var(--low);
+    }
+
+    .scale .s-med {
+      width: 25%;
+      background: var(--medium-wash);
+      color: var(--medium);
+    }
+
+    .scale .s-high {
+      width: 55%;
+      background: var(--high-wash);
+      color: var(--high);
+    }
+
+    .foot-note {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Slide 5: architecture */
+
+    .arch {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .arch-box {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 18px 16px;
+    }
+
+    .arch-box strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .arch-box span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .arch-arrow {
+      align-self: center;
+      font-size: 22px;
+      color: var(--muted);
+    }
+
+    .arch-notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .arch-notes div {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .arch-notes strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Slides 6-7: screenshots */
+
+    .shot {
+      position: relative;
+      overflow: hidden;
+      width: 900px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      margin: 6px auto 0;
+    }
+
+    .shot img {
+      position: absolute;
+      width: 1160px;
+      max-width: none;
+      display: block;
+      left: -130px;
+    }
+
+    .shot--result {
+      height: 505px;
+    }
+
+    .shot--result img {
+      width: 1120px;
+      left: -110px;
+      top: -36px;
+    }
+
+    .shot--matches {
+      height: 330px;
+    }
+
+    .shot--matches img {
+      top: -227px;
+    }
+
+    /* Slide 8: results */
+
+    .results {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .result-row {
+      display: grid;
+      grid-template-columns: 310px 1fr 66px;
+      gap: 18px;
+      align-items: center;
+      font-size: 15.5px;
+    }
+
+    .result-row .r-label {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .result-row .r-label em {
+      display: block;
+      font-size: 12.5px;
+      margin-top: 1px;
+    }
+
+    .result-row .r-track {
+      height: 10px;
+      border-radius: 5px;
+      background: var(--track);
+      overflow: hidden;
+    }
+
+    .result-row .r-fill {
+      display: block;
+      height: 100%;
+      border-radius: 5px;
+    }
+
+    .result-row .r-fill.low {
+      background: var(--low);
+    }
+
+    .result-row .r-fill.med {
+      background: var(--medium);
+    }
+
+    .result-row .r-fill.high {
+      background: var(--high);
+    }
+
+    .result-row .r-score {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 17px;
+    }
+
+    .results-note {
+      margin-top: auto;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Slide 9: limits & perspectives */
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      margin-top: 10px;
+    }
+
+    .col h3 {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .col ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .col li {
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .col li:first-child {
+      border-top: 2px solid var(--ink);
+    }
+
+    .col li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .col.versus {
+      border-left: 1px solid var(--line);
+      padding-left: 48px;
+    }
+
+    /* Slide 10: conclusion */
+
+    .end-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 30px;
+    }
+
+    .end-title {
+      margin: 0 0 28px;
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      max-width: 1000px;
+    }
+
+    .end-points {
+      display: grid;
+      gap: 12px;
+      max-width: 900px;
+    }
+
+    .end-points p {
+      margin: 0;
+      font-size: 19px;
+      color: var(--ink-soft);
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .end-points p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TITLE -->
+  <section class="slide">
+    <div class="cover-top">
+      <span class="brand"><span class="hl">Plagiarism</span> Checker</span>
+      <span>Projet de classe · Éthique et intégrité académique</span>
+    </div>
+    <div class="cover-main">
+      <h1 class="cover-title">Un détecteur de similarité et de <span class="hl">plagiat textuel</span>, simple et transparent</h1>
+      <p class="cover-sub">Bibliothèque de référence, score de similarité et passages correspondants, dans une petite application web locale.</p>
+    </div>
+    <div class="cover-meta">
+      <span><strong>Python</strong> · FastAPI · SQLite</span>
+      <span><strong>Méthode</strong> · TF-IDF + trigrammes de mots</span>
+      <span><strong>Interface</strong> · HTML, CSS, JavaScript</span>
+      <span><strong>Décembre 2026</strong></span>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEM -->
+  <section class="slide">
+    <h2 class="slide-title">Le problème</h2>
+    <div class="problem-grid">
+      <div>
+        <p class="big-statement">Un devoir ne se compare pas à la main avec toute une bibliothèque.</p>
+        <p class="side">Les textes circulent facilement. Vérifier l'originalité d'un travail est long, et un simple score, sans preuve, ne permet pas de juger.</p>
+      </div>
+      <ol class="num-list">
+        <li>
+          <span class="n">01</span>
+          <div>
+            <strong>Réutilisation sans attribution</strong>
+            <span class="d">Le plagiat prend plusieurs formes : copie exacte, copie partielle, paraphrase.</span>
+          </div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div>
+            <strong>Vérification manuelle lente</strong>
+            <span class="d">Comparer un texte à de nombreux documents n'est pas réaliste à la main.</span>
+          </div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div>
+            <strong>Un score ne suffit pas</strong>
+            <span class="d">Pour décider, il faut voir les passages qui expliquent la ressemblance.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="bottom-line">Question du projet : comment comparer un texte à une bibliothèque tout en montrant les passages qui justifient le score ?</div>
+    <div class="slide-foot"><span>Plagiarism Checker · Projet de classe</span><span>2 / 10</span></div>
+  </section>
+
+  <!-- 3. SOLUTION -->
+  <section class="slide">
+    <h2 class="slide-title">La solution</h2>
+    <p class="solution-lead">Un outil local, simple et transparent.</p>
+    <p class="solution-sub">Plagiarism Checker compare un texte à une bibliothèque de documents de référence et affiche les passages qui se ressemblent.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="s-num">1</div>
+        <h3>Constituer la bibliothèque</h3>
+        <p>Ajouter des documents de référence (texte ou fichier .txt), ou charger les trois exemples fournis.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">2</div>
+        <h3>Vérifier un texte</h3>
+        <p>Coller un paragraphe ou un devoir, puis lancer la vérification en un clic.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">3</div>
+        <h3>Lire les preuves</h3>
+        <p>Score global, détail par source (lexical et séquence) et passages correspondants côte à côte.</p>
+      </div>
+    </div>
+    <div class="bottom-line">Pas d'apprentissage automatique · Pas de service externe · Une interface « papier, encre et surligneur »</div>
+    <div class="slide-foot"><span>Plagiarism Checker · Projet de classe</span><span>3 / 10</span></div>
+  </section>
+
+  <!-- 4. SCORING -->
+  <section class="slide">
+    <h2 class="slide-title">Comment le score est calculé</h2>
+    <div class="panels">
+      <div class="panel">
+        <div class="p-label">Score documentaire</div>
+        <div class="formula">S<sub>doc</sub> = 0,6 × TF-IDF cosinus + 0,4 × trigrammes de mots</div>
+        <p>TF-IDF : mots pondérés par leur rareté dans le corpus. Trigrammes : suites de trois mots consécutifs, comparées par recouvrement.</p>
+      </div>
+      <div class="panel">
+        <div class="p-label">Score de passage</div>
+        <div class="formula">S<sub>passage</sub> = 0,5 × sac de mots + 0,5 × trigrammes</div>
+        <p>Chaque phrase soumise est comparée à chaque phrase de la bibliothèque. Le meilleur score est retenu à partir de 40 %.</p>
+      </div>
+    </div>
+    <div class="scale">
+      <div class="s-low">0 – 20 % · Faible</div>
+      <div class="s-med">20 – 45 % · Partielle</div>
+      <div class="s-high">45 % et plus · Élevée</div>
+    </div>
+    <p class="foot-note">Score global = meilleure preuve trouvée, dans le document ou dans un passage. Une similarité est un signal de relecture, pas une preuve de plagiat.</p>
+    <div class="slide-foot"><span>Plagiarism Checker · Projet de classe</span><span>4 / 10</span></div>
+  </section>
+
+  <!-- 5. ARCHITECTURE -->
+  <section class="slide">
+    <h2 class="slide-title">Architecture</h2>
+    <p class="slide-lead">Quatre éléments, un flux unique : le navigateur envoie un texte, le serveur calcule, l'interface affiche les preuves.</p>
+    <div class="arch">
+      <div class="arch-box"><strong>Utilisateur</strong><span>Colle un texte<br>ou charge un fichier</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><strong>Interface web</strong><span>HTML · CSS · JavaScript<br>static/index.html</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><strong>API REST</strong><span>FastAPI<br>app.py · /api/check</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><strong>Moteur de similarité</strong><span>TF-IDF · trigrammes<br>passages · similarity.py</span></div>
+      <div class="arch-arrow">↔</div>
+      <div class="arch-box"><strong>Bibliothèque</strong><span>SQLite<br>data/library.db</span></div>
+    </div>
+    <div class="arch-notes">
+      <div><strong>~200 lignes de Python pur</strong>Le moteur n'utilise aucune bibliothèque d'apprentissage ; l'installation se limite à FastAPI et Uvicorn.</div>
+      <div><strong>Phrases précalculées</strong>Le découpage en phrases est stocké en JSON dans une seule table SQLite, avec le texte et la date d'ajout.</div>
+      <div><strong>Frontend sans build</strong>Une page statique servie par FastAPI ; les résultats sont rendus directement dans le navigateur.</div>
+    </div>
+    <div class="bottom-line">Requête clé : POST /api/check · réponse JSON : score global, sources comparées et passages correspondants.</div>
+    <div class="slide-foot"><span>Plagiarism Checker · Projet de classe</span><span>5 / 10</span></div>
+  </section>
+
+  <!-- 6. UI: RESULT -->
+  <section class="slide">
+    <h2 class="slide-title">L'interface : le résultat</h2>
+    <p class="slide-lead">Après un clic sur « Check text » : verdict, score par source et détail des deux composantes.</p>
+    <div class="shot shot--result">
+      <img src="assets/slide-result.png" alt="Résultat d'une vérification : verdict Similarité élevée à 100 %, sources comparées et composantes lexicales et de séquence.">
+    </div>
+    <div class="slide-foot"><span>Plagiarism Checker · Projet de classe</span><span>6 / 10</span></div>
+  </section>
+
+  <!-- 7. UI: MATCHES -->
+  <section class="slide">
+    <h2 class="slide-title">L'interface : les passages correspondants</h2>
+    <p class="slide-lead">Chaque phrase soumise est comparée aux phrases de la bibliothèque. Le texte soumis est surligné, la phrase source est encadrée.</p>
+    <div class="shot shot--matches">
+      <img src="assets/slide-matches.png" alt="Passages correspondants affichés côte à côte : phrase soumise surlignée en jaune et phrase source correspondante, avec un score de 100 % et 69 %.">
+    </div>
+    <div class="slide-foot"><span>Plagiarism Checker · Projet de classe</span><span>7 / 10</span></div>
+  </section>
+
+  <!-- 8. RESULTS -->
+  <section class="slide">
+    <h2 class="slide-title">Résultats des tests</h2>
+    <p class="slide-lead">Six textes soumis aux trois documents de la bibliothèque. Score global retenu, et verdict associé.</p>
+    <div class="results">
+      <div class="result-row">
+        <div class="r-label">S1 · Copie exacte<em>120 mots · score document 100 %</em></div>
+        <div class="r-track"><span class="r-fill high" style="width: 100%"></span></div>
+        <div class="r-score">100 %</div>
+      </div>
+      <div class="result-row">
+        <div class="r-label">S2 · Copie partielle modifiée<em>49 mots · document 56 % · 2 passages</em></div>
+        <div class="r-track"><span class="r-fill high" style="width: 100%"></span></div>
+        <div class="r-score">100 %</div>
+      </div>
+      <div class="result-row">
+        <div class="r-label">S3 · Phrase copiée dans un texte original<em>52 mots · document 44 % · 1 passage à 100 %</em></div>
+        <div class="r-track"><span class="r-fill high" style="width: 100%"></span></div>
+        <div class="r-score">100 %</div>
+      </div>
+      <div class="result-row">
+        <div class="r-label">S4 · Paraphrase<em>49 mots · document 23 % · aucun passage</em></div>
+        <div class="r-track"><span class="r-fill med" style="width: 23%"></span></div>
+        <div class="r-score">23 %</div>
+      </div>
+      <div class="result-row">
+        <div class="r-label">S5 · Texte indépendant<em>27 mots · document 4 % · aucun passage</em></div>
+        <div class="r-track"><span class="r-fill low" style="width: 4%"></span></div>
+        <div class="r-score">4 %</div>
+      </div>
+      <div class="result-row">
+        <div class="r-label">S6 · Copie exacte en français<em>121 mots · score document 100 %</em></div>
+        <div class="r-track"><span class="r-fill high" style="width: 100%"></span></div>
+        <div class="r-score">100 %</div>
+      </div>
+    </div>
+    <div class="results-note">Copies exactes et partielles signalées ; la paraphrase reste le point faible. Poids et seuils heuristiques, non optimisés sur un corpus annoté.</div>
+    <div class="slide-foot"><span>Plagiarism Checker · Projet de classe</span><span>8 / 10</span></div>
+  </section>
+
+  <!-- 9. LIMITS & PERSPECTIVES -->
+  <section class="slide">
+    <h2 class="slide-title">Limites et perspectives</h2>
+    <div class="two-col">
+      <div class="col">
+        <h3>Limites</h3>
+        <ul>
+          <li><strong>Paraphrase et synonymes</strong> mal détectés : 23 % seulement sur le scénario S4.</li>
+          <li><strong>Bibliothèque locale uniquement</strong> : pas de recherche sur Internet.</li>
+          <li><strong>Poids et seuils heuristiques</strong>, non calibrés sur des données annotées.</li>
+          <li><strong>Découpage des phrases naïf</strong> : les abréviations peuvent couper une phrase.</li>
+          <li><strong>Citations non distinguées</strong> : une citation référencée ressemble à une copie.</li>
+        </ul>
+      </div>
+      <div class="col versus">
+        <h3>Perspectives</h3>
+        <ul>
+          <li><strong>Plongements sémantiques</strong> (sentence-transformers) pour mieux traiter les paraphrases.</li>
+          <li><strong>Surlignage dans le texte soumis</strong> des passages correspondants retrouvés.</li>
+          <li><strong>Import PDF et DOCX</strong> en plus des fichiers .txt.</li>
+          <li><strong>Recherche en ligne optionnelle</strong> en complément de la bibliothèque.</li>
+          <li><strong>Corpus annoté</strong> et mesures de précision, rappel et F1 pour calibrer les seuils.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Plagiarism Checker · Projet de classe</span><span>9 / 10</span></div>
+  </section>
+
+  <!-- 10. CONCLUSION -->
+  <section class="slide">
+    <div class="end-main">
+      <h2 class="end-title">Un détecteur lisible qui montre ses <span class="hl">preuves</span>.</h2>
+      <div class="end-points">
+        <p><strong>Python, FastAPI, SQLite</strong> : une base légère, sans dépendance lourde.</p>
+        <p><strong>TF-IDF, trigrammes et passages</strong> : copies exactes et partielles signalées, phrase copiée retrouvée.</p>
+        <p><strong>Paraphrase</strong> : la limite des méthodes lexicales, et la prochaine étape du projet.</p>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Merci · Démonstration vidéo : docs/demo.mp4</span><span>10 / 10</span></div>
+  </section>
+
+</body>
+</html>

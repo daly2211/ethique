@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Plagiarism Checker design system</title>
+  <link rel="stylesheet" href="../../static/styles.css">
+  <style>
+    /* Preview layout only. Every color, type, spacing, and radius value is read from
+       ../../static/styles.css through the project's tokens. */
+    body {
+      padding: var(--space-8) var(--space-6) var(--space-16);
+    }
+
+    .ds-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .ds-head {
+      margin-bottom: var(--space-12);
+    }
+
+    .ds-head h1 {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      line-height: var(--leading-tight);
+      letter-spacing: -0.01em;
+    }
+
+    .ds-head p {
+      margin: 0;
+      max-width: var(--measure-prose);
+      color: var(--ink-soft);
+    }
+
+    .ds-section {
+      margin-top: var(--space-12);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--line);
+    }
+
+    .ds-section h2 {
+      margin: 0 0 var(--space-4);
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: 700;
+    }
+
+    .ds-label {
+      font-size: var(--text-xs);
+      color: var(--muted);
+    }
+
+    .ds-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .ds-swatch {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .ds-chip {
+      height: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ds-swatch-meta {
+      padding: var(--space-2) var(--space-3) var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--ink-soft);
+    }
+
+    .ds-swatch-meta strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .ds-swatch-meta code {
+      display: block;
+      color: var(--muted);
+    }
+
+    .ds-specimen {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-6);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ds-specimen:last-child {
+      border-bottom: 0;
+    }
+
+    .ds-specimen p {
+      margin: 0;
+    }
+
+    .ds-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .ds-tokens {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .ds-token {
+      padding: var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .ds-token strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .ds-preview {
+      max-width: 560px;
+    }
+
+    .ds-stack {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: var(--space-6) var(--space-4) var(--space-12);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-wrap">
+    <header class="ds-head">
+      <h1>Plagiarism Checker design system</h1>
+      <p>Product register. Paper, ink, and highlighter: warm paper surface, ink type, serif headings, one highlighter yellow reserved for matched passages. Every value below is a live token from <code>static/styles.css</code>.</p>
+    </header>
+
+    <section class="ds-section">
+      <h2>Color</h2>
+      <div class="ds-swatches">
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--paper)"></div>
+          <div class="ds-swatch-meta"><strong>--paper</strong><code>oklch(0.972 0.006 85)</code>page background</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--surface)"></div>
+          <div class="ds-swatch-meta"><strong>--surface</strong><code>oklch(0.995 0.003 85)</code>inputs, quotes, empty state</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--ink)"></div>
+          <div class="ds-swatch-meta"><strong>--ink</strong><code>oklch(0.23 0.012 70)</code>primary text, primary button</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--ink-hover)"></div>
+          <div class="ds-swatch-meta"><strong>--ink-hover</strong><code>oklch(0.31 0.012 70)</code>primary hover</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--ink-soft)"></div>
+          <div class="ds-swatch-meta"><strong>--ink-soft</strong><code>oklch(0.36 0.012 70)</code>secondary text</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--muted)"></div>
+          <div class="ds-swatch-meta"><strong>--muted</strong><code>oklch(0.45 0.012 75)</code>meta, placeholders</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--line)"></div>
+          <div class="ds-swatch-meta"><strong>--line</strong><code>oklch(0.885 0.008 82)</code>hairline dividers</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--line-strong)"></div>
+          <div class="ds-swatch-meta"><strong>--line-strong</strong><code>oklch(0.79 0.012 80)</code>input borders</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--track)"></div>
+          <div class="ds-swatch-meta"><strong>--track</strong><code>oklch(0.925 0.006 82)</code>bar track</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--row-hover)"></div>
+          <div class="ds-swatch-meta"><strong>--row-hover</strong><code>oklch(0.945 0.006 85)</code>text button hover</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--highlight)"></div>
+          <div class="ds-swatch-meta"><strong>--highlight</strong><code>oklch(0.925 0.115 95)</code>matched passage, selection</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--accent)"></div>
+          <div class="ds-swatch-meta"><strong>--accent</strong><code>oklch(0.44 0.1 70)</code>links and inline actions</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--focus)"></div>
+          <div class="ds-swatch-meta"><strong>--focus</strong><code>oklch(0.35 0.09 70)</code>focus ring</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--low)"></div>
+          <div class="ds-swatch-meta"><strong>--low</strong><code>oklch(0.45 0.115 150)</code>low similarity, success</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--low-wash)"></div>
+          <div class="ds-swatch-meta"><strong>--low-wash</strong><code>oklch(0.955 0.035 150)</code>low verdict background</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--medium)"></div>
+          <div class="ds-swatch-meta"><strong>--medium</strong><code>oklch(0.46 0.12 70)</code>partial similarity</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--medium-wash)"></div>
+          <div class="ds-swatch-meta"><strong>--medium-wash</strong><code>oklch(0.955 0.045 85)</code>partial verdict background</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--high)"></div>
+          <div class="ds-swatch-meta"><strong>--high</strong><code>oklch(0.5 0.19 28)</code>high similarity</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--high-wash)"></div>
+          <div class="ds-swatch-meta"><strong>--high-wash</strong><code>oklch(0.955 0.032 28)</code>high verdict background</div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-chip" style="background: var(--danger)"></div>
+          <div class="ds-swatch-meta"><strong>--danger</strong><code>oklch(0.5 0.19 28)</code>errors, destructive hover</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Typography</h2>
+      <div class="ds-specimen">
+        <p style="font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: -0.01em;">Check a text</p>
+        <span class="ds-label">--text-2xl · serif 700</span>
+      </div>
+      <div class="ds-specimen">
+        <p style="font-size: var(--text-score); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--high);">72<span style="font-size: 0.45em; font-weight: 600; letter-spacing: 0;">%</span></p>
+        <span class="ds-label">--text-score · sans 700 tabular</span>
+      </div>
+      <div class="ds-specimen">
+        <p style="font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 700;">Matched passages</p>
+        <span class="ds-label">--text-xl · serif 700</span>
+      </div>
+      <div class="ds-specimen">
+        <p style="font-size: var(--text-lg); font-weight: 600;">High similarity</p>
+        <span class="ds-label">--text-lg · sans 600</span>
+      </div>
+      <div class="ds-specimen">
+        <p style="font-size: var(--text-base);">Compare a text against your reference library.</p>
+        <span class="ds-label">--text-base · sans 400</span>
+      </div>
+      <div class="ds-specimen">
+        <p style="font-size: var(--text-sm); font-weight: 600;">Document text</p>
+        <span class="ds-label">--text-sm · label 600</span>
+      </div>
+      <div class="ds-specimen">
+        <p class="meta">Lexical 58% · Sequence 86%</p>
+        <span class="ds-label">--text-xs · meta 400</span>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Spacing and shape</h2>
+      <div class="ds-tokens">
+        <div class="ds-token"><strong>--space-1 to --space-16</strong>4px base: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64</div>
+        <div class="ds-token"><strong>--radius</strong>6px inputs, buttons, verdict</div>
+        <div class="ds-token"><strong>--radius-sm</strong>4px quotes, text buttons</div>
+        <div class="ds-token"><strong>--radius-xs</strong>3px brand mark, meter, bars</div>
+        <div class="ds-token"><strong>--control-height</strong>44px buttons and mobile tabs</div>
+        <div class="ds-token"><strong>--header-height</strong>64px</div>
+        <div class="ds-token"><strong>--focus-ring</strong>2px solid --focus, 2px offset</div>
+        <div class="ds-token"><strong>--measure</strong>860px content column</div>
+        <div class="ds-token"><strong>--duration-fast / enter / move</strong>150ms / 220ms / 420ms</div>
+        <div class="ds-token"><strong>--ease-out</strong>cubic-bezier(0.22, 1, 0.36, 1)</div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Buttons</h2>
+      <div class="ds-row">
+        <button class="btn btn-primary" type="button">Check text</button>
+        <button class="btn btn-secondary" type="button">Load sample documents</button>
+        <button class="btn-text" type="button">Remove</button>
+        <button class="btn-text btn-text--danger" type="button">Remove</button>
+        <button class="inline-link" type="button">Open reference library</button>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Form controls</h2>
+      <div class="ds-preview">
+        <div class="field-head">
+          <label for="ds-text">Text to check</label>
+          <span class="file-load">Load .txt file</span>
+        </div>
+        <textarea id="ds-text" rows="4" placeholder="Paste an essay, paragraph, or assignment here..."></textarea>
+        <div class="form-foot">
+          <span class="meta">0 words</span>
+          <button class="btn btn-primary" type="button">Check text</button>
+        </div>
+        <p class="error">Add some text to check.</p>
+        <p class="status">Added "Academic integrity and plagiarism" to the library.</p>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Verdict states</h2>
+      <div class="ds-stack">
+        <div class="verdict verdict--low">
+          <div class="verdict-score">4<span class="pct">%</span></div>
+          <div>
+            <p class="verdict-label">Low similarity</p>
+            <p class="verdict-note">No strong overlap with the reference library.</p>
+          </div>
+          <div class="meter"><span class="meter-fill" style="width: 4%"></span></div>
+        </div>
+        <div class="verdict verdict--medium">
+          <div class="verdict-score">23<span class="pct">%</span></div>
+          <div>
+            <p class="verdict-label">Partial similarity</p>
+            <p class="verdict-note">Some passages are close to the library. Review the matches below.</p>
+          </div>
+          <div class="meter"><span class="meter-fill" style="width: 23%"></span></div>
+        </div>
+        <div class="verdict verdict--high">
+          <div class="verdict-score">100<span class="pct">%</span></div>
+          <div>
+            <p class="verdict-label">High similarity</p>
+            <p class="verdict-note">Text overlaps closely with a reference document. Review the matches below.</p>
+          </div>
+          <div class="meter"><span class="meter-fill" style="width: 100%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Source rows and matched passage</h2>
+      <ul class="source-list">
+        <li class="source-row">
+          <div class="source-top">
+            <span class="source-title">Academic integrity and plagiarism</span>
+            <span class="source-score">69%</span>
+          </div>
+          <div class="bar bar--high"><span style="width: 69%"></span></div>
+          <p class="source-parts">Lexical 58% · Sequence 86%</p>
+        </li>
+        <li class="source-row">
+          <div class="source-top">
+            <span class="source-title">Generative AI and academic responsibility</span>
+            <span class="source-score">15%</span>
+          </div>
+          <div class="bar bar--low"><span style="width: 15%"></span></div>
+          <p class="source-parts">Lexical 24% · Sequence 0%</p>
+        </li>
+      </ul>
+      <ol class="match-list" style="margin-top: var(--space-4);">
+        <li class="match">
+          <div class="match-side">
+            <p class="match-tag">Submitted text</p>
+            <blockquote class="match-query">Plagiarism is the act of presenting someone else's words, ideas, or work as your own without proper acknowledgement.</blockquote>
+          </div>
+          <div class="match-side">
+            <p class="match-tag match-tag-row">
+              <span>Source: <strong>Academic integrity and plagiarism</strong></span>
+              <span class="match-score">100% match</span>
+            </p>
+            <blockquote class="match-source">Plagiarism is the act of presenting someone else's words, ideas, or work as your own without proper acknowledgement.</blockquote>
+          </div>
+        </li>
+      </ol>
+      <p class="note" style="margin-top: var(--space-4);">No passages reached the 40% match threshold.</p>
+    </section>
+  </div>
+</body>
+</html>

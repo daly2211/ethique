@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Plagiarism Checker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f0dc8b'/%3E%3Crect x='7' y='9' width='18' height='4' rx='1' fill='%23231f19'/%3E%3Crect x='7' y='15' width='14' height='4' rx='1' fill='%23231f19'/%3E%3Crect x='7' y='21' width='10' height='4' rx='1' fill='%23231f19'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#check"><span class="brand-mark">Plagiarism</span> Checker</a>
+      <nav class="tabs" aria-label="Views">
+        <a class="tab" href="#check">Check</a>
+        <a class="tab" href="#library">Reference library</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="panel-check" aria-labelledby="check-heading">
+      <div class="intro">
+        <h1 id="check-heading">Check a text</h1>
+        <p>Compare a text against your reference library. Matches are scored by word overlap and word-sequence similarity. Scores are signals for review, not proof of plagiarism.</p>
+      </div>
+
+      <form id="check-form" novalidate>
+        <div class="field-head">
+          <label for="check-text">Text to check</label>
+          <label class="file-load">
+            <span>Load .txt file</span>
+            <input type="file" id="check-file" class="sr-only" accept=".txt,.md,text/plain,text/markdown">
+          </label>
+        </div>
+        <textarea id="check-text" name="text" rows="9" placeholder="Paste an essay, paragraph, or assignment here..."></textarea>
+        <div class="form-foot">
+          <span class="meta" id="check-count">0 words</span>
+          <button class="btn btn-primary" id="check-submit" type="submit">Check text</button>
+        </div>
+        <p class="error" id="check-error" role="alert" hidden></p>
+      </form>
+
+      <div id="result" class="result" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="panel-library" aria-labelledby="library-heading" hidden>
+      <div class="intro">
+        <h1 id="library-heading">Reference library</h1>
+        <p>Documents the checker compares submitted text against.</p>
+      </div>
+
+      <form id="library-form" novalidate>
+        <div class="field">
+          <label for="lib-title">Title</label>
+          <input id="lib-title" name="title" type="text" maxlength="120" placeholder="e.g. Academic integrity policy" autocomplete="off">
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label for="lib-text">Document text</label>
+            <label class="file-load">
+              <span>Load .txt file</span>
+              <input type="file" id="lib-file" class="sr-only" accept=".txt,.md,text/plain,text/markdown">
+            </label>
+          </div>
+          <textarea id="lib-text" name="text" rows="7" placeholder="Paste the reference text..."></textarea>
+        </div>
+        <div class="form-foot">
+          <span class="meta" id="lib-count">0 words</span>
+          <button class="btn btn-primary" id="lib-submit" type="submit">Add to library</button>
+        </div>
+        <p class="error" id="lib-error" role="alert" hidden></p>
+        <p class="status" id="lib-status" role="status" hidden></p>
+      </form>
+
+      <section class="library-section" aria-labelledby="docs-heading">
+        <div class="section-head">
+          <h2 id="docs-heading">Documents</h2>
+          <span class="meta" id="library-meta">Loading...</span>
+        </div>
+        <p class="error" id="library-error" role="alert" hidden></p>
+        <ul class="doc-list" id="library-list" hidden></ul>
+        <div class="empty" id="library-empty" hidden>
+          <p>No documents yet. Add one above, or load three sample documents about academic integrity and AI.</p>
+          <button class="btn btn-secondary" id="load-samples" type="button">Load sample documents</button>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
